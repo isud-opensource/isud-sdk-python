@@ -360,6 +360,14 @@ class Client:
     # ------------------------------------------------------------------ #
     # 数据能力：图形检索 / 商标公告 / 评审文书 / 海关备案（GET，读类 1 点）
     # ------------------------------------------------------------------ #
+    def query_global_trademarks(self, **filters: Any) -> Any:
+        """全球 28 法域商标全库检索（1.57 亿条，读类 1 点）。
+
+        常用参数：q（必填）、field=approx|exact|hom2|appno|applicant|agent|goods、
+        office=CN,US,WO、status/owner/cls、limit/offset。返回 data 原始 JSON。
+        """
+        return self._request("GET", "/ip/trademark/global", params=filters)
+
     def query_vienna(self, **filters: Any) -> Any:
         """图形检索（维也纳 VCL10 + 以图搜图）。
 
@@ -380,7 +388,7 @@ class Client:
         return self._request("GET", "/ip/gazette/query", params=filters)
 
     def query_review(self, **filters: Any) -> Any:
-        """评审文书（CNIPA 298 万）。
+        """三类商标文书（CNIPA 405.2 万：评审/异议决定/注册审查决定，支持 category）。
 
         常用参数：mode=docs|meta；q（全文/案号/商标名）；type；law（法条key，来自 meta）；
         year；regNo/appNo（按注册号/申请号关联）；full=1（返回全文）；page；size。

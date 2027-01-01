@@ -185,7 +185,7 @@ def test_all_endpoints_exist():
         "search_trademarks", "list_trademarks", "search_designs", "list_reports",
         "get_workbench_stats", "get_usage", "query_request_log",
         "get_mcp_health", "call_mcp",
-        "query_vienna", "query_gazette", "query_review", "query_ipr",
+        "query_global_trademarks", "query_vienna", "query_gazette", "query_review", "query_ipr",
     ]
     for m in methods:
         assert callable(getattr(Client, m, None)), m
@@ -195,8 +195,9 @@ def test_data_capability_endpoints():
     """四个数据能力端点走 GET，参数透传，返回 data。"""
     cases = [
         ("query_vienna", {"mode": "codes", "q": "王冠"}, "/ip/vienna/query"),
+        ("query_global_trademarks", {"q": "APPLE", "office": "US"}, "/ip/trademark/global"),
         ("query_gazette", {"mode": "issues"}, "/ip/gazette/query"),
-        ("query_review", {"q": "华为", "size": 1}, "/ip/review/query"),
+        ("query_review", {"q": "华为", "category": "opposition", "size": 1}, "/ip/review/query"),
         ("query_ipr", {"mode": "stats"}, "/ip/ipr/query"),
     ]
     for name, kwargs, path in cases:
