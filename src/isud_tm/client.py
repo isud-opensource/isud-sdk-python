@@ -64,7 +64,7 @@ class Client:
 
         headers = {
             "X-API-Key": key,
-            "User-Agent": "isud-sdk-python/1.0.2",
+            "User-Agent": "isud-sdk-python/1.1.0",
             "Accept": "application/json",
         }
         if transport is not None:

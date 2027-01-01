@@ -22,7 +22,7 @@ from .errors import (
     ValidationError,
 )
 
-__version__ = "1.0.4"
+__version__ = "1.1.0"
 
 __all__ = [
     "Client",
